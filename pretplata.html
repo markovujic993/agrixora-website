@@ -3,14 +3,16 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AgriXora - Pretplata</title>
+    <title>AgriXora — pretplata</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="site.css">
     <script src="https://cdn.paddle.com/paddle/v2/paddle.js"></script>
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
-        body { font-family: 'Segoe UI', sans-serif; background: #f0f4f0; display: flex; align-items: center; justify-content: center; min-height: 100vh; }
+        body { font-family: Manrope, "Segoe UI", sans-serif; background: #f3efe4; display: flex; align-items: center; justify-content: center; min-height: 100vh; color: #142117; }
         .container { background: #fff; border-radius: 24px; padding: 40px; max-width: 420px; width: 90%; text-align: center; box-shadow: 0 4px 20px #00000015; }
-        .logo { font-size: 32px; font-weight: bold; color: #1a5c2a; margin-bottom: 8px; }
-        .logo span { color: #a8d5b5; }
+        .logo { font-family: Fraunces, Georgia, serif; font-size: 32px; font-weight: 650; color: #142117; margin-bottom: 8px; letter-spacing: -0.03em; }
+        .logo span { color: #1a5c2a; }
         .subtitle { color: #666; margin-bottom: 30px; font-size: 15px; }
         .cena { font-size: 56px; font-weight: bold; color: #1a5c2a; }
         .cena span { font-size: 22px; }
@@ -33,12 +35,15 @@
     <ul class="lista">
         <li>Neograničen pristup svim funkcijama</li>
         <li>100 skenova useva mesečno</li>
+        <li>Otkupne cene ažurirane svaki dan</li>
+        <li>Subvencije i krediti ažurirani svaki dan</li>
         <li>Push notifikacije za bolesti i subvencije</li>
         <li>Evidencija neograničenih parcela</li>
+        <li>Evidencija klijenata i usluga</li>
         <li>Podrška na srpskom jeziku</li>
     </ul>
-    <button class="btn" onclick="otvoriCheckout()">Pocni besplatno →</button>
-    <p class="trial">✓ 3 dana besplatnog triala — otkaži kad god hoćeš</p>
+    <button class="btn" onclick="otvoriCheckout()">Počni besplatno →</button>
+    <p class="trial">✓ 7 dana besplatno — otkaži kad god hoćeš</p>
     <p class="loading" id="loading">Učitavanje...</p>
 </div>
 
