@@ -3,90 +3,45 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AgriXora — uspešna registracija</title>
+    <title>AgriXora — plaćanje primljeno</title>
+    <meta name="description" content="Plaćanje je primljeno. Pretplata na AgriXoru se aktivira automatski.">
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="site.css">
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
-        body { font-family: Manrope, "Segoe UI", sans-serif; background: #f3efe4; display: flex; align-items: center; justify-content: center; min-height: 100vh; color: #142117; }
-        .kartica { background: #fff; border-radius: 24px; padding: 50px 40px; max-width: 420px; width: 90%; text-align: center; box-shadow: 0 4px 20px #00000015; }
+        body { font-family: Manrope, "Segoe UI", sans-serif; background: #f3efe4; display: flex; align-items: center; justify-content: center; min-height: 100vh; color: #142117; padding: 24px 0; }
+        .kartica { background: #fff; border-radius: 24px; padding: 44px 36px; max-width: 440px; width: 90%; text-align: center; box-shadow: 0 4px 20px #00000015; }
         .logo { font-family: Fraunces, Georgia, serif; font-size: 32px; font-weight: 650; color: #142117; margin-bottom: 10px; letter-spacing: -0.03em; }
         .logo span { color: #1a5c2a; }
-        .ikona { font-size: 80px; margin: 20px 0; }
-        h2 { font-size: 24px; color: #333; margin-bottom: 15px; }
-        p { color: #666; font-size: 15px; line-height: 1.7; margin-bottom: 25px; }
-        .btn { background: #1a5c2a; color: #fff; padding: 16px 40px; border-radius: 30px; text-decoration: none; font-weight: bold; font-size: 17px; display: inline-block; }
-        .napomena { color: #999; font-size: 13px; margin-top: 20px; }
-        .spinner { font-size: 40px; margin: 20px 0; animation: spin 1s linear infinite; display: inline-block; }
-        @keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+        .ikona { font-size: 56px; margin: 16px 0 12px; }
+        h1 { font-size: 26px; color: #142117; margin-bottom: 14px; line-height: 1.25; }
+        p { color: #3c5144; font-size: 15px; line-height: 1.7; margin-bottom: 16px; }
+        .btn { background: #1a5c2a; color: #fff; padding: 16px 28px; border-radius: 30px; text-decoration: none; font-weight: bold; font-size: 17px; display: inline-block; }
+        .napomena { color: #5b6d62; font-size: 13px; margin-top: 18px; margin-bottom: 0; }
+        .kontakt { margin-top: 18px; margin-bottom: 0; font-size: 13px; }
+        .kontakt a { color: #1a5c2a; }
     </style>
 </head>
 <body>
     <div class="kartica">
         <div class="logo">Agri<span>Xora</span></div>
-        <div class="ikona" id="ikona">⏳</div>
-        <h2 id="naslov">Kreiramo tvoj nalog...</h2>
-        <p id="poruka">Molimo sačekaj nekoliko sekundi.</p>
-        <a href="agrixora://" class="btn" id="btn" style="display:none;">Otvori AgriXora app</a>
-        <p class="napomena" id="napomena" style="display:none;">Ako se app ne otvori automatski, klikni dugme iznad.</p>
+        <div class="ikona" aria-hidden="true">✓</div>
+        <h1>Plaćanje je primljeno</h1>
+        <p id="poruka">Pretplata se aktivira automatski, obično za nekoliko sekundi. Nalog u aplikaciji postaje aktivan čim se aktivacija završi.</p>
+        <a href="agrixora://" class="btn" id="btn">Otvori Agrixora aplikaciju</a>
+        <p class="napomena">Ako se aplikacija ne otvori automatski, otvorite Agrixoru i osvežite Profil.</p>
+        <p class="kontakt">Ako pretplata nije aktivna ni posle nekoliko minuta, pišite na <a href="mailto:agrixora@gmail.com">agrixora@gmail.com</a>.</p>
     </div>
     <script>
         const urlParams = new URLSearchParams(window.location.search);
-        const email = urlParams.get('email') || '';
-
-        const SUPABASE_URL = 'https://wvdzkougkubysxcognfa.supabase.co';
-        const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Ind2ZHprb3Vna3VieXN4Y29nbmZhIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NDgzNTQzNDIsImV4cCI6MjA2MzkzMDM0Mn0.Qfys5KPFPygFhfxdXK5aXTDDPOJoFJBGE0anv95STXE';
-
-        let pokusaji = 0;
-        const maxPokusaja = 15;
-
-        async function proveriKorisnika() {
-            if (!email) {
-                otvoriApp();
-                return;
-            }
-
-            try {
-                const res = await fetch(
-                    `${SUPABASE_URL}/rest/v1/korisnici?email=eq.${encodeURIComponent(email)}&select=id`,
-                    {
-                        headers: {
-                            'apikey': SUPABASE_ANON_KEY,
-                            'Authorization': `Bearer ${SUPABASE_ANON_KEY}`
-                        }
-                    }
-                );
-                const data = await res.json();
-
-                if (data && data.length > 0) {
-                    otvoriApp();
-                } else {
-                    pokusaji++;
-                    if (pokusaji >= maxPokusaja) {
-                        // Nakon 30 sekundi otvori app bez obzira
-                        otvoriApp();
-                    } else {
-                        setTimeout(proveriKorisnika, 2000);
-                    }
-                }
-            } catch (e) {
-                pokusaji++;
-                setTimeout(proveriKorisnika, 2000);
-            }
+        const email = (urlParams.get('email') || '').trim();
+        if (email) {
+            document.getElementById('poruka').textContent =
+                'Plaćanje za nalog ' + email + ' je primljeno. Pretplata se aktivira automatski, obično za nekoliko sekundi. Nalog u aplikaciji postaje aktivan čim se aktivacija završi.';
         }
-
-        function otvoriApp() {
-            document.getElementById('ikona').textContent = '🎉';
-            document.getElementById('naslov').textContent = 'Dobrodošao u AgriXoru!';
-            document.getElementById('poruka').textContent = 'Tvoj nalog je uspešno kreiran. Za sekundu otvara se app automatski!';
-            document.getElementById('btn').style.display = 'inline-block';
-            document.getElementById('napomena').style.display = 'block';
-            setTimeout(() => {
-                window.location.href = 'agrixora://';
-            }, 1000);
-        }
-
-        proveriKorisnika();
+        setTimeout(function () {
+            window.location.href = 'agrixora://';
+        }, 1200);
     </script>
 </body>
 </html>
