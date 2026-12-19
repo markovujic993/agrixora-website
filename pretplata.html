@@ -4,37 +4,50 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>AgriXora — pretplata</title>
+    <meta name="description" content="Pretplata na AgriXoru: €20 mesečno, 120 skenova useva mesečno, 15 dana besplatno uz do 10 skenova.">
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="site.css">
     <script src="https://cdn.paddle.com/paddle/v2/paddle.js"></script>
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
-        body { font-family: Manrope, "Segoe UI", sans-serif; background: #f3efe4; display: flex; align-items: center; justify-content: center; min-height: 100vh; color: #142117; }
-        .container { background: #fff; border-radius: 24px; padding: 40px; max-width: 420px; width: 90%; text-align: center; box-shadow: 0 4px 20px #00000015; }
+        body { font-family: Manrope, "Segoe UI", sans-serif; background: #f3efe4; display: flex; align-items: center; justify-content: center; min-height: 100vh; color: #142117; padding: 24px 0; }
+        .container { background: #fff; border-radius: 24px; padding: 40px; max-width: 440px; width: 90%; text-align: center; box-shadow: 0 4px 20px #00000015; }
         .logo { font-family: Fraunces, Georgia, serif; font-size: 32px; font-weight: 650; color: #142117; margin-bottom: 8px; letter-spacing: -0.03em; }
         .logo span { color: #1a5c2a; }
-        .subtitle { color: #666; margin-bottom: 30px; font-size: 15px; }
+        .subtitle { color: #3c5144; margin-bottom: 22px; font-size: 15px; line-height: 1.5; }
         .cena { font-size: 56px; font-weight: bold; color: #1a5c2a; }
         .cena span { font-size: 22px; }
-        .period { color: #999; margin-bottom: 25px; }
-        .lista { list-style: none; text-align: left; margin-bottom: 30px; }
-        .lista li { padding: 10px 0; border-bottom: 1px solid #f0f0f0; color: #444; font-size: 15px; }
+        .period { color: #5b6d62; margin-bottom: 18px; }
+        .nalog { background: #f3efe4; border-radius: 14px; padding: 12px 14px; margin-bottom: 18px; color: #142117; font-size: 14px; line-height: 1.5; text-align: left; }
+        .nalog strong { display: block; margin-bottom: 2px; }
+        .upozorenje { background: #fff6df; border: 1px solid #e2c27a; border-radius: 14px; padding: 12px 14px; margin-bottom: 18px; color: #3d3424; font-size: 14px; line-height: 1.5; text-align: left; }
+        .lista { list-style: none; text-align: left; margin-bottom: 24px; }
+        .lista li { padding: 10px 0; border-bottom: 1px solid #f0f0f0; color: #24382c; font-size: 15px; }
         .lista li::before { content: "✔ "; color: #1a5c2a; font-weight: bold; }
         .btn { background: #1a5c2a; color: #fff; border: none; padding: 18px 40px; border-radius: 30px; font-size: 18px; font-weight: bold; cursor: pointer; width: 100%; }
         .btn:hover { background: #145022; }
-        .trial { color: #999; font-size: 13px; margin-top: 12px; }
-        .loading { color: #666; font-size: 15px; margin-top: 20px; display: none; }
+        .btn:disabled { background: #8aa392; cursor: not-allowed; }
+        .trial { color: #3c5144; font-size: 13px; margin-top: 12px; line-height: 1.5; }
+        .loading { color: #3c5144; font-size: 15px; margin-top: 16px; display: none; }
+        .greska { color: #9b1c1c; font-size: 14px; margin-top: 14px; display: none; line-height: 1.5; }
+        .napomena { color: #5b6d62; font-size: 12px; margin-top: 16px; line-height: 1.5; }
+        .linkovi { margin-top: 18px; font-size: 13px; }
+        .linkovi a { color: #1a5c2a; }
     </style>
 </head>
 <body>
 <div class="container">
     <div class="logo">Agri<span>Xora</span></div>
-    <p class="subtitle">Farming Made Simple 🌾</p>
+    <p class="subtitle">Pretplata za AgriXora aplikaciju. Plaćanje se vezuje za imejl naloga iz aplikacije.</p>
     <div class="cena"><span>€</span>20</div>
     <div class="period">mesečno po korisniku</div>
+    <div class="nalog" id="nalog" hidden></div>
+    <div class="upozorenje" id="upozorenje" hidden>
+        Ovu stranicu otvorite iz AgriXora aplikacije, da se pretplata veže za vaš nalog. Ako ste već registrovani, unesite isti imejl koji koristite u aplikaciji.
+    </div>
     <ul class="lista">
         <li>Neograničen pristup svim funkcijama</li>
-        <li>100 skenova useva mesečno</li>
+        <li>120 skenova useva mesečno</li>
         <li>Otkupne cene ažurirane svaki dan</li>
         <li>Subvencije i krediti ažurirani svaki dan</li>
         <li>Push notifikacije za bolesti i subvencije</li>
@@ -42,40 +55,99 @@
         <li>Evidencija klijenata i usluga</li>
         <li>Podrška na srpskom jeziku</li>
     </ul>
-    <button class="btn" onclick="otvoriCheckout()">Počni besplatno →</button>
-    <p class="trial">✓ 15 dana besplatno — otkaži kad god hoćeš</p>
-    <p class="loading" id="loading">Učitavanje...</p>
+    <button class="btn" id="dugme" type="button">Počni besplatno</button>
+    <p class="trial">Probni period traje 15 dana i uključuje do 10 skenova. Otkažite kad god hoćete. Posle probe pretplata je €20 mesečno, sa 120 skenova u kalendarskom mesecu.</p>
+    <p class="loading" id="loading">Otvaramo plaćanje...</p>
+    <p class="greska" id="greska">Plaćanje trenutno nije dostupno. Osvežite stranicu ili pišite na <a href="mailto:agrixora@gmail.com">agrixora@gmail.com</a>.</p>
+    <p class="napomena">Plaćanje obrađuje Paddle. Prozor za plaćanje može biti na engleskom, jer Paddle nema srpski jezik. Okolni tekst na ovoj stranici je na srpskom.</p>
+    <p class="linkovi">
+        <a href="/terms">Uslovi korišćenja</a>
+        ·
+        <a href="/refund">Povraćaj i otkazivanje</a>
+        ·
+        <a href="/privacy">Privatnost</a>
+    </p>
 </div>
 
 <script>
-    Paddle.Initialize({
-        token: 'live_eb4edc8577520e068fc1131e314',
-        eventCallback: function(event) {
-            if (event.name === 'checkout.completed') {
-                window.location.href = 'https://agrixora.com/uspesno?email=' + encodeURIComponent(email);
-            }
-        }
-    });
-
     const urlParams = new URLSearchParams(window.location.search);
-    const email = urlParams.get('email') || '';
+    const email = (urlParams.get('email') || '').trim();
+    const nalog = document.getElementById('nalog');
+    const upozorenje = document.getElementById('upozorenje');
+    const dugme = document.getElementById('dugme');
+    const loading = document.getElementById('loading');
+    const greska = document.getElementById('greska');
+    let paddleSpreman = false;
 
-    function otvoriCheckout() {
-        document.getElementById('loading').style.display = 'block';
-        Paddle.Checkout.open({
-            items: [{ priceId: 'pri_01ksn4ezdvas5md1cd52ksn4g3', quantity: 1 }],
-            customer: { email: email },
-            settings: {
-                displayMode: 'overlay',
-                theme: 'light',
-                locale: 'en',
-                successUrl: 'https://agrixora.com/uspesno?email=' + encodeURIComponent(email),
-            },
-        });
-        document.getElementById('loading').style.display = 'none';
+    function uspesnaAdresa() {
+        return email
+            ? 'https://agrixora.com/uspesno?email=' + encodeURIComponent(email)
+            : 'https://agrixora.com/uspesno';
+    }
+
+    function prikaziGresku() {
+        loading.style.display = 'none';
+        greska.style.display = 'block';
+        dugme.disabled = false;
     }
 
     if (email) {
+        nalog.hidden = false;
+        nalog.textContent = '';
+        const natpis = document.createElement('strong');
+        natpis.textContent = 'Nalog za pretplatu';
+        nalog.appendChild(natpis);
+        nalog.appendChild(document.createTextNode(email));
+    } else {
+        upozorenje.hidden = false;
+    }
+
+    if (window.Paddle) {
+        Paddle.Initialize({
+            token: 'live_eb4edc8577520e068fc1131e314',
+            eventCallback: function(event) {
+                if (event.name === 'checkout.completed') {
+                    window.location.href = uspesnaAdresa();
+                }
+            }
+        });
+        paddleSpreman = true;
+    } else {
+        prikaziGresku();
+    }
+
+    function otvoriCheckout() {
+        if (!paddleSpreman || !window.Paddle) {
+            prikaziGresku();
+            return;
+        }
+        greska.style.display = 'none';
+        loading.style.display = 'block';
+        dugme.disabled = true;
+        const podesavanja = {
+            items: [{ priceId: 'pri_01ksn4ezdvas5md1cd52ksn4g3', quantity: 1 }],
+            settings: {
+                displayMode: 'overlay',
+                theme: 'light',
+                successUrl: uspesnaAdresa(),
+            },
+        };
+        if (email) {
+            podesavanja.customer = { email: email };
+        }
+        try {
+            Paddle.Checkout.open(podesavanja);
+        } catch (e) {
+            prikaziGresku();
+            return;
+        }
+        loading.style.display = 'none';
+        dugme.disabled = false;
+    }
+
+    dugme.addEventListener('click', otvoriCheckout);
+
+    if (email && paddleSpreman) {
         window.addEventListener('load', function() {
             setTimeout(otvoriCheckout, 500);
         });
