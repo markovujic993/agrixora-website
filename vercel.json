@@ -5,6 +5,8 @@
     { "source": "/refund", "destination": "/refund.html" },
     { "source": "/terms", "destination": "/terms.html" },
     { "source": "/pretplata", "destination": "/pretplata.html" },
-    { "source": "/uspesno", "destination": "/uspesno.html" }
+    { "source": "/uspesno", "destination": "/uspesno.html" },
+    { "source": "/brisanje-naloga", "destination": "/brisanje-naloga.html" },
+    { "source": "/delete-account", "destination": "/brisanje-naloga.html" }
   ]
 }
